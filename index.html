@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>VasuMart - Cart</title>
+    <title>VasuMart - Admin Controller</title>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome Icons -->
@@ -24,472 +24,501 @@
             justify-content: center;
         }
 
-        /* 🚀 1. SPLASH SCREEN (ओपनिंग स्क्रीन) */
-        #splash-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100vh;
-            background-color: #ffffff;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            transition: opacity 0.5s ease-out;
-        }
-
-        .splash-logo-container {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            animation: scaleUp 0.6s ease-out;
-        }
-
-        .splash-icon {
-            background: #e31e24;
-            color: white;
-            width: 70px;
-            height: 70px;
-            border-radius: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 42px;
-            font-weight: 700;
-            box-shadow: 0 10px 20px rgba(227, 30, 36, 0.2);
-        }
-
-        .splash-text {
-            font-size: 46px;
-            font-weight: 700;
-            color: #002f6c;
-        }
-
-        .splash-text span {
-            color: #e31e24;
-        }
-
-        @keyframes scaleUp {
-            0% { transform: scale(0.8); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-
-        /* Mobile App Container */
+        /* Mobile App Container matching Home Page */
         .app-container {
             width: 100%;
-            max-width: 414px;
+            max-width: 414px; /* iPhone Max Width */
             background-color: #f8f9fa;
             min-height: 100vh;
             position: relative;
             overflow-x: hidden;
             box-shadow: 0 0 20px rgba(0,0,0,0.1);
-            padding-bottom: 150px; /* Space for bill & bottom nav */
+            padding: 15px;
+            padding-bottom: 40px;
         }
 
-        /* Top Header Navigation */
-        .cart-header {
+        /* App Header matching original style */
+        header {
             background: #fff;
-            padding: 15px 20px;
-            position: sticky;
-            top: 0;
-            z-index: 100;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
             box-shadow: 0 2px 10px rgba(0,0,0,0.05);
             display: flex;
             align-items: center;
-            gap: 15px;
-        }
-
-        .cart-header i {
-            font-size: 18px;
-            color: #002f6c;
-            cursor: pointer;
-        }
-
-        .cart-header h1 {
-            font-size: 18px;
-            font-weight: 700;
-            color: #002f6c;
-        }
-
-        /* Cart Items List */
-        .cart-items-container {
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .cart-item-card {
-            background: white;
-            border-radius: 15px;
-            padding: 12px;
-            display: flex;
-            align-items: center;
             justify-content: space-between;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-            border: 1px solid #eee;
         }
 
-        .item-details-wrapper {
+        .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
         }
 
-        .item-emoji-bg {
-            width: 55px;
-            height: 55px;
-            background: #f8f9fa;
-            border-radius: 12px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 26px;
-        }
-
-        .item-info .item-name {
-            font-size: 13px;
-            font-weight: 600;
-            color: #222;
-        }
-
-        .item-info .item-weight {
-            font-size: 11px;
-            color: #888;
-            margin-bottom: 4px;
-        }
-
-        .item-info .item-price {
-            font-size: 14px;
-            font-weight: 700;
-            color: #333;
-        }
-
-        /* Quantity Counter Buttons */
-        .quantity-controller {
-            display: flex;
-            align-items: center;
-            background: #fff5f5;
-            border: 1px solid #e31e24;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .qty-btn {
-            background: transparent;
-            border: none;
-            color: #e31e24;
-            width: 28px;
-            height: 28px;
-            font-size: 14px;
-            font-weight: 600;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .qty-btn:active {
-            background: #e31e24;
+        .brand-icon {
+            background: #e31e24; /* VasuMart Red */
             color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            font-weight: bold;
         }
 
-        .qty-number {
-            font-size: 13px;
-            font-weight: 600;
-            color: #222;
-            width: 25px;
-            text-align: center;
-        }
-
-        /* Bill Summary Card */
-        .bill-summary-card {
-            background: white;
-            margin: 0 20px;
-            border-radius: 15px;
-            padding: 15px 20px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-            border: 1px solid #eee;
-        }
-
-        .bill-title {
-            font-size: 14px;
+        .brand-name {
+            font-size: 20px;
             font-weight: 700;
             color: #002f6c;
-            margin-bottom: 12px;
-            border-bottom: 1px dashed #eee;
-            padding-bottom: 8px;
         }
 
-        .bill-row {
+        .brand-name span {
+            color: #e31e24;
+        }
+
+        .panel-tag {
+            font-size: 11px;
+            background: #ecf2ff;
+            color: #002f6c;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Master Selector Item Box */
+        .master-item-card {
+            background: linear-gradient(135deg, #002f6c, #0056b3);
+            border-radius: 15px;
+            padding: 15px;
+            color: white;
             display: flex;
             justify-content: space-between;
-            font-size: 12px;
-            color: #555;
-            margin-bottom: 8px;
+            align-items: center;
+            margin-bottom: 20px;
         }
 
-        .bill-row.total-row {
+        .master-item-card label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .master-item-card input {
+            width: 80px;
+            padding: 8px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            outline: none;
+            color: #002f6c;
+            background: #fff;
+        }
+
+        /* Section Titles matching Home Page */
+        .section-title {
             font-size: 15px;
             font-weight: 700;
-            color: #222;
-            margin-top: 10px;
-            border-top: 1px solid #f1f3f5;
-            padding-top: 10px;
-            margin-bottom: 0;
-        }
-
-        .discount-text {
-            color: #28a745;
-            font-weight: 500;
-        }
-
-        /* Sticky Bottom Checkout Footer */
-        .checkout-footer {
-            position: fixed;
-            bottom: 64px; /* Just above bottom nav */
-            width: 100%;
-            max-width: 414px;
-            background: white;
-            padding: 12px 20px;
-            box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+            color: #333;
+            margin-bottom: 12px;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            z-index: 90;
+            gap: 6px;
         }
 
-        .footer-price-info .footer-total-label {
-            font-size: 10px;
-            color: #777;
+        /* Input Controls Layout */
+        .control-group {
+            background: #fff;
+            border-radius: 15px;
+            padding: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            margin-bottom: 15px;
+            border: 1px solid #eee;
         }
 
-        .footer-price-info .footer-total-amount {
-            font-size: 18px;
-            font-weight: 700;
-            color: #222;
+        .control-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 6px;
         }
 
-        .place-order-btn {
-            background: #e31e24;
-            color: white;
-            border: none;
-            padding: 12px 28px;
-            border-radius: 10px;
-            font-size: 14px;
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-row input, .input-row textarea {
+            flex: 1;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 13px;
+            outline: none;
+            background: #f8f9fa;
+            transition: 0.2s;
+        }
+
+        .input-row input:focus, .input-row textarea:focus {
+            border-color: #002f6c;
+            background: #fff;
+        }
+
+        /* Upload Button Styled like the original app */
+        .upload-btn {
+            background: #fff;
+            color: #e31e24;
+            border: 1px solid #e31e24;
+            padding: 0 15px;
+            border-radius: 8px;
+            font-size: 12px;
             font-weight: 600;
             cursor: pointer;
+            transition: 0.2s;
             display: flex;
             align-items: center;
-            gap: 8px;
-            box-shadow: 0 4px 10px rgba(227, 30, 36, 0.2);
-        }
-
-        .place-order-btn:active {
-            transform: scale(0.97);
-        }
-
-        /* Bottom Navigation Bar */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            width: 100%;
-            max-width: 414px;
-            background: #fff;
-            display: flex;
-            justify-content: space-around;
-            padding: 12px 0;
-            border-top: 1px solid #eee;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
-            z-index: 100;
-        }
-
-        .nav-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            color: #888;
-            text-decoration: none;
-            font-size: 10px;
+            justify-content: center;
             gap: 4px;
         }
 
-        .nav-item.active {
-            color: #e31e24;
+        .upload-btn:active {
+            background: #e31e24;
+            color: #fff;
         }
 
-        .nav-item i {
-            font-size: 20px;
+        /* Live Monitor Section mimicking Product Card Styles */
+        .monitor-section {
+            background: #fff;
+            border-radius: 15px;
+            padding: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            margin-top: 25px;
+            border: 1px dashed #ced4da;
         }
 
-        .trans {
-            background: transparent;
-            border: none;
-            padding: 0;
-            cursor: pointer;
-            outline: none;
+        .product-img-preview {
+            height: 140px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid #f1f3f5;
+        }
+
+        .product-img-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* Live Stats Table/List */
+        .data-preview-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            border-bottom: 1px dashed #f1f3f5;
+            padding-bottom: 6px;
+        }
+
+        .data-row .title-label {
+            color: #888;
+            font-weight: 500;
+        }
+
+        .data-row .value-output {
+            color: #222;
+            font-weight: 600;
+        }
+
+        .detail-display {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #555;
+            margin-top: 4px;
+            min-height: 50px;
+            border: 1px solid #eee;
         }
     </style>
 </head>
 <body>
 
-    <!-- 🚀 2. SPLASH SCREEN (ओपनिंग स्क्रीन) -->
-    <div id="splash-screen">
-        <div class="splash-logo-container">
-            <div class="splash-icon">V</div>
-            <div class="splash-text">Vasu<span>Mart</span></div>
-        </div>
-    </div>
-
-    <!-- MAIN APP CONTAINER -->
     <div class="app-container">
-        
-        <!-- Cart Header -->
-        <div class="cart-header">
-            <i class="fa-solid fa-arrow-left"></i>
-            <h1>आपकी कार्ट (My Cart)</h1>
+        <!-- App Header -->
+        <header>
+            <div class="brand">
+                <div class="brand-icon">V</div>
+                <div class="brand-name">Vasu<span>Mart</span></div>
+            </div>
+            <div class="panel-tag">Controller</div>
+        </header>
+
+        <!-- Master Item Config -->
+        <div class="master-item-card">
+            <label for="num"><i class="fa-solid fa-hashtag"></i> Item Number:</label>
+            <input type="number" id="num" value="1" min="1">
         </div>
 
-        <!-- Cart Items List -->
-        <div class="cart-items-container">
-            <!-- Item 1 -->
-            <div class="cart-item-card">
-                <div class="item-details-wrapper">
-                    <div class="item-emoji-bg">🍪</div>
-                    <div class="item-info">
-                        <div class="item-name">Sunfeast Dark Fantasy</div>
-                        <div class="item-weight">300g</div>
-                        <div class="item-price">₹120</div>
-                    </div>
-                </div>
-                <div class="quantity-controller">
-                    <button class="qty-btn">-</button>
-                    <div class="qty-number">1</div>
-                    <button class="qty-btn">+</button>
-                </div>
-            </div>
+        <div class="section-title">
+            <span>Manage Product Fields</span>
+        </div>
 
-            <!-- Item 2 -->
-            <div class="cart-item-card">
-                <div class="item-details-wrapper">
-                    <div class="item-emoji-bg">🧁</div>
-                    <div class="item-info">
-                        <div class="item-name">Lotte Choco Pie</div>
-                        <div class="item-weight">Pack of 6</div>
-                        <div class="item-price">₹90</div>
-                    </div>
-                </div>
-                <div class="quantity-controller">
-                    <button class="qty-btn">-</button>
-                    <div class="qty-number">2</div>
-                    <button class="qty-btn">+</button>
-                </div>
-            </div>
-
-            <!-- Item 3 -->
-            <div class="cart-item-card">
-                <div class="item-details-wrapper">
-                    <div class="item-emoji-bg">🥔</div>
-                    <div class="item-info">
-                        <div class="item-name">ताज़ा आलू (Fresh Potato)</div>
-                        <div class="item-weight">1 kg</div>
-                        <div class="item-price">₹35</div>
-                    </div>
-                </div>
-                <div class="quantity-controller">
-                    <button class="qty-btn">-</button>
-                    <div class="qty-number">1</div>
-                    <button class="qty-btn">+</button>
-                </div>
+        <!-- Item Image -->
+        <div class="control-group">
+            <label>Item Image URL</label>
+            <div class="input-row">
+                <input type="text" id="ini" placeholder="Paste image link here...">
+                <button id="btn1" class="upload-btn">Upload</button>
             </div>
         </div>
 
-        <!-- Bill Summary Card -->
-        <div class="bill-summary-card">
-            <div class="bill-title">बिल की जानकारी (Bill Details)</div>
-            <div class="bill-row">
-                <span>सामान का कुल मूल्य (Item Total)</span>
-                <span>₹335.00</span>
-            </div>
-            <div class="bill-row">
-                <span>डिलीवरी चार्ज (Delivery Fee)</span>
-                <span style="color: #28a745;">फ्री</span>
-            </div>
-            <div class="bill-row">
-                <span>तैयार छूट (Discount)</span>
-                <span class="discount-text">-₹25.00</span>
-            </div>
-            <div class="bill-row total-row">
-                <span>कुल भुगतान (To Pay)</span>
-                <span>₹310.00</span>
+        <!-- Item Name -->
+        <div class="control-group">
+            <label>Item Name</label>
+            <div class="input-row">
+                <input type="text" id="int" placeholder="Enter product title...">
+                <button id="btn2" class="upload-btn">Upload</button>
             </div>
         </div>
 
-        <!-- Checkout Sticky Footer -->
-        <div class="checkout-footer">
-            <div class="footer-price-info">
-                <div class="footer-total-label">टोटल अमाउंट</div>
-                <div class="footer-total-amount">₹310.00</div>
+        <!-- Item Weight -->
+        <div class="control-group">
+            <label>Item Weight</label>
+            <div class="input-row">
+                <input type="text" id="inw" placeholder="e.g. 300g / Pack of 6">
+                <button id="btn3" class="upload-btn">Upload</button>
             </div>
-            <button class="place-order-btn">
-                <span>ऑर्डर करें</span>
-                <i class="fa-solid fa-arrow-right"></i>
-            </button>
         </div>
 
-        <!-- Bottom Navigation Bar (इसमें Cart आइकॉन एक्टिव है) -->
-        <nav class="bottom-nav">
-            <button onclick="home()" class="trans">
-                <a href="#" class="nav-item">
-                    <i class="fa-solid fa-house"></i>
-                    <span>Home</span>
-                </a>
-            </button>
-            <button onclick="category()" class="trans">
-                <a href="#" class="nav-item">
-                    <i class="fa-solid fa-border-all"></i>
-                    <span>Categories</span>
-                </a>
-            </button>
-            <button id="cart" class="trans">
-                <a href="#" class="nav-item active">
-                    <i class="fa-solid fa-cart-shopping"></i>
-                    <span>Cart</span>
-                </a>
-            </button>
-            <button onclick="profile()" class="trans">
-                <a href="#" class="nav-item">
-                    <i class="fa-solid fa-user"></i>
-                    <span>Profile</span>
-                </a>
-            </button>
-        </nav>
+        <!-- Item Price -->
+        <div class="control-group">
+            <label>Item Price (Selling Price)</label>
+            <div class="input-row">
+                <input type="text" id="inp" placeholder="e.g. ₹120">
+                <button id="btn4" class="upload-btn">Upload</button>
+            </div>
+        </div>
+
+        <!-- Item MRP -->
+        <div class="control-group">
+            <label>Item MRP (Original Price)</label>
+            <div class="input-row">
+                <input type="text" id="inmrp" placeholder="e.g. ₹150">
+                <button id="btn5" class="upload-btn">Upload</button>
+            </div>
+        </div>
+
+        <!-- Item Discount -->
+        <div class="control-group">
+            <label>Item Discount Tag</label>
+            <div class="input-row">
+                <input type="text" id="indis" placeholder="e.g. 20% OFF">
+                <button id="btn6" class="upload-btn">Upload</button>
+            </div>
+        </div>
+
+        <!-- Item Detail -->
+        <div class="control-group">
+            <label>Item Description / Details</label>
+            <div class="input-row">
+                <textarea rows="3" id="indet" placeholder="Write product details here..."></textarea>
+                <button id="btn7" class="upload-btn">Upload</button>
+            </div>
+        </div>
+
+        <!-- Live Monitor Panel -->
+        <div class="monitor-section">
+            <div class="section-title" style="margin-bottom: 15px;">
+                <span style="color: #e31e24;"><i class="fa-solid fa-circle-dot"></i> Live Monitor Preview</span>
+            </div>
+
+            <div class="product-img-preview">
+                <img id="img1" src="" alt="No Image Selected">
+            </div>
+
+            <div class="data-preview-list">
+                <div class="data-row">
+                    <span class="title-label">Name:</span>
+                    <span class="value-output" id="name">name</span>
+                </div>
+                <div class="data-row">
+                    <span class="title-label">Weight:</span>
+                    <span class="value-output" id="weight">weight</span>
+                </div>
+                <div class="data-row">
+                    <span class="title-label">Price:</span>
+                    <span class="value-output" id="price" style="color: #e31e24;">price</span>
+                </div>
+                <div class="data-row">
+                    <span class="title-label">MRP:</span>
+                    <span class="value-output" id="mrpd1" style="text-decoration: line-through; color: #888;">mrp</span>
+                </div>
+                <div class="data-row">
+                    <span class="title-label">Discount:</span>
+                    <span class="value-output" id="discountd1" style="color: green;">discount</span>
+                </div>
+                <div style="font-size: 12px; color: #888; font-weight: 600; margin-top: 4px;">Description Detail:</div>
+                <div class="detail-display" id="detailed1">details</div>
+            </div>
+        </div>
     </div>
 
-    <!-- 🚀 3. JAVASCRIPT (ओपनिंग स्क्रीन हटाने के लिए) -->
-    <script>
-        window.addEventListener('DOMContentLoaded', () => {
-            setTimeout(() => {
-                const splash = document.getElementById('splash-screen');
-                splash.style.opacity = '0';
-                setTimeout(() => splash.remove(), 500);
-            }, 500);
-        });
-function home(){
-  window.location.href = "https://tanishq27k-beep.github.io/VasuMartHome/";
-}
+    <!-- Firebase Script Logic (Untouched & Intact) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+        import { getDatabase, ref, set, get, push, update, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
-function category(){
-  window.location.href = "https://tanishq27k-beep.github.io/VMcatg/";
-}
-function profile(){
-  window.location.href = "https://tanishq27k-beep.github.io/VasuMart/";
-}
-function profile2(){
-  window.location.href = "https://youtube.com";
-}
+        // ---------- FIREBASE SETUP ----------
+        const firebaseConfig = {
+          apiKey: "AIzaSyCTWmzMsNF58HVkj6eVe0aAJPpkcBIeCUU",
+          authDomain: "myapps-79dd3.firebaseapp.com",
+          databaseURL: "https://myapps-79dd3-default-rtdb.firebaseio.com",
+          projectId: "myapps-79dd3",
+          storageBucket: "myapps-79dd3.firebasestorage.app",
+          messagingSenderId: "1032448815652",
+          appId: "1:1032448815652:web:513d4f24cef0ffba659eb1"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // ---------- HELPER FUNCTIONS ----------
+        function saveData(path, value) {
+          set(ref(db, path), value)
+            .then(() => console.log("Saved ✔", path, value))
+            .catch((err) => console.log("ERROR:", err.message));
+        }
+
+        function pushData(path, value) {
+          push(ref(db, path), value)
+            .then(() => console.log("Added ✔", path, value))
+            .catch((err) => console.log("ERROR:", err.message));
+        }
+
+        function readData(path, callback) {
+          get(ref(db, path))
+            .then(() => callback(snapshot.val()))
+            .catch((err) => console.log("ERROR:", err.message));
+        }
+
+        function deleteData(path) {
+          remove(ref(db, path))
+            .then(() => console.log("Deleted ✔", path))
+            .catch((err) => console.log("ERROR:", err.message));
+        }
+
+        function listenData(path, callback) {
+          onValue(ref(db, path), (snapshot) => callback(snapshot.val()));
+        }
+
+        // ---------- BUTTONS ----------
+        const ini = document.getElementById("ini");
+        const int = document.getElementById("int");
+        const inw = document.getElementById("inw");
+        const inp = document.getElementById("inp");
+        const inmrp = document.getElementById("inmrp");
+        const indis = document.getElementById("indis");
+        const indet = document.getElementById("indet");
+        
+        document.getElementById("btn1").addEventListener("click", () => {
+          const url = document.getElementById("ini").value.trim();
+          const m=document.getElementById("num").value;
+          saveData("img"+m, url);
+        });
+        
+        document.getElementById("btn2").addEventListener("click", () => {
+          const m=document.getElementById("num").value;
+          saveData("title"+m,int.value);
+        });
+        
+        document.getElementById("btn3").addEventListener("click", () => {
+          const m=document.getElementById("num").value;
+          saveData("weight"+m,inw.value);
+        });
+        
+        document.getElementById("btn4").addEventListener("click", () => {
+          const m=document.getElementById("num").value;
+          saveData("price"+m,inp.value);
+        });
+        
+        document.getElementById("btn5").addEventListener("click", () => {
+          const m=document.getElementById("num").value;
+          saveData("mrpd"+m,inmrp.value);
+        });
+
+        document.getElementById("btn6").addEventListener("click", () => {
+          const m=document.getElementById("num").value;
+          saveData("discountd"+m,indis.value);
+        });
+
+        document.getElementById("btn7").addEventListener("click", () => {
+          const m=document.getElementById("num").value;
+          saveData("detailed"+m,indet.value);
+        });
+
+        // ---------- OUTPUT real-time listeners ----------
+        const numInput = document.getElementById("num");
+
+        let unsubWeight, unsubPrice, unsubTitle, unsubImg, unsubmrp, unsubdiscount, unsubdetaile;
+
+        function attachListeners(m) {
+          if (unsubWeight) unsubWeight();
+          if (unsubPrice) unsubPrice();
+          if (unsubTitle) unsubTitle();
+          if (unsubImg) unsubImg();
+          if (unsubmrp) unsubmrp();
+          if (unsubdiscount) unsubdiscount();
+          if (unsubdetaile) unsubdetaile();
+
+          unsubWeight = listenData("weight" + m, (val) => {
+            document.getElementById("weight").innerText = val;
+          });
+
+          unsubPrice = listenData("price" + m, (val) => {
+            document.getElementById("price").innerText = val;
+          });
+
+          unsubTitle = listenData("title" + m, (val) => {
+            document.getElementById("name").innerText = val;
+          });
+
+          unsubImg = listenData("img" + m, (url) => {
+            document.getElementById("img1").src = url || "";
+          });
+          
+          unsubmrp = listenData("mrpd" + m, (val) => {
+            document.getElementById("mrpd1").innerText = val;
+          });
+
+          unsubdiscount = listenData("discountd" + m, (val) => {
+            document.getElementById("discountd1").innerText = val;
+          });
+
+          unsubdetaile = listenData("detailed" + m, (val) => {
+            document.getElementById("detailed1").innerText = val;
+          });
+        }
+
+        attachListeners(numInput.value || 1);
+
+        numInput.addEventListener("input", () => {
+          const m = numInput.value;
+          if (m) attachListeners(m);
+        });
     </script>
 </body>
-              </html>
+</html>
